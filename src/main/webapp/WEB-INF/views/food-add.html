@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn</title>
+</head>
+<body>
+<!--/*@thymesVar id="food" type="re.bai3ss7it210.model.Food"*/-->
+<!--/*@thymesVar id="categories" type="java.util.List<String>"*/-->
+
+<h2>Thêm món ăn</h2>
+
+<!-- Thông báo lỗi -->
+<p style="color:red" th:if="${error}" th:text="${error}"></p>
+
+<!-- Thông báo thành công -->
+<p style="color:green" th:if="${success}" th:text="${success}"></p>
+
+<form th:action="@{/food/add}"
+      method="post"
+      enctype="multipart/form-data"
+      th:object="${food}">
+
+    <!-- Tên -->
+    <div>
+        <label>Tên:</label>
+        <input type="text" th:field="*{name}" placeholder="Nhập tên món">
+    </div>
+
+    <!-- Giá -->
+    <div>
+        <label>Giá:</label>
+        <input type="number" th:field="*{price}" min="0" step="0.01">
+    </div>
+
+    <!-- Danh mục -->
+    <div>
+        <label>Danh mục:</label>
+        <select th:field="*{category}">
+            <option value="">-- Chọn danh mục --</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c}"
+                    th:text="${c}">
+            </option>
+        </select>
+    </div>
+
+    <!-- Ảnh -->
+    <div>
+        <label>Ảnh:</label>
+        <input type="file" name="image" accept="image/*">
+    </div>
+
+    <br>
+
+    <button type="submit">Thêm món</button>
+
+</form>
+
+</body>
+</html>
